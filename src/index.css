@@ -1,0 +1,34 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Outfit', var(--font-sans);
+
+  --color-surface-950: #070a0f;
+  --color-surface-900: #0c1017;
+  --color-surface-800: #141a24;
+  --color-accent: #34d399;
+  --color-accent-dim: #059669;
+  --color-muted: #94a3b8;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply min-h-screen bg-[var(--color-surface-950)] text-slate-100 antialiased;
+    font-family: var(--font-sans);
+  }
+
+  ::selection {
+    @apply bg-emerald-500/30 text-white;
+  }
+}
