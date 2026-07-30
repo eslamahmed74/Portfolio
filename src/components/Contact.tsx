@@ -1,128 +1,105 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { person } from '../data/content'
-import { fadeUp } from './motion'
-
-const iconClass = 'h-5 w-5 shrink-0 text-emerald-400'
+import { ArrowUpRight, Github, Linkedin, Mail } from './Icons'
+import { reveal } from './motion'
 
 export function Contact() {
   const reduce = useReducedMotion()
-  const v = reduce
-    ? { hidden: { opacity: 1, y: 0 }, visible: { opacity: 1, y: 0 } }
-    : fadeUp
 
   return (
-    <section
+    <footer
       id="contact"
-      className="scroll-mt-28 px-4 pb-24 pt-12 sm:px-6 sm:pb-32"
+      className="grain relative scroll-mt-24 overflow-hidden border-t border-white/8 pb-7 pt-24 sm:pt-32"
       aria-labelledby="contact-heading"
     >
-      <div className="mx-auto max-w-6xl">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[30rem] bg-[radial-gradient(circle_at_50%_0%,rgba(155,168,255,.16),transparent_60%)]"
+        aria-hidden
+      />
+      <div className="shell relative z-10">
         <motion.div
-          className="overflow-hidden rounded-3xl border border-white/10 bg-[var(--color-surface-900)] px-6 py-12 sm:px-12 sm:py-16"
-          initial="hidden"
+          initial={reduce ? undefined : 'hidden'}
           whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          variants={v}
-          custom={0}
+          viewport={{ once: true, margin: '-80px' }}
         >
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-medium uppercase tracking-widest text-emerald-400/90">
-              Contact
-            </p>
-            <h2
-              id="contact-heading"
-              className="font-display mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl"
+          <motion.p className="section-kicker" variants={reveal}>
+            Have a project in mind?
+          </motion.p>
+          <motion.h2
+            id="contact-heading"
+            className="mt-7 max-w-5xl font-display text-[clamp(3.7rem,9vw,8.7rem)] font-medium leading-[0.86] tracking-[-0.075em]"
+            variants={reveal}
+            custom={0.08}
+          >
+            Let&apos;s make it
+            <br />
+            <span className="text-electric">work beautifully.</span>
+          </motion.h2>
+          <motion.div
+            className="mt-12 flex flex-col justify-between gap-8 border-t border-white/12 pt-8 sm:flex-row sm:items-center"
+            variants={reveal}
+            custom={0.16}
+          >
+            <div>
+              <p className="text-sm text-white/40">Reach me directly</p>
+              <div className="mt-2 flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-5">
+                <a
+                  href={`mailto:${person.email}`}
+                  className="focus-ring inline-flex items-center gap-2 text-base font-bold transition hover:text-acid sm:text-lg"
+                >
+                  <Mail className="h-5 w-5" />
+                  {person.email}
+                </a>
+                <span className="hidden h-1 w-1 rounded-full bg-white/25 lg:block" />
+                <a
+                  href={`tel:${person.phone.replace(/\s/g, '')}`}
+                  className="focus-ring w-fit text-sm font-semibold text-white/48 transition hover:text-paper"
+                >
+                  {person.phone}
+                </a>
+              </div>
+            </div>
+            <a
+              href={`mailto:${person.email}`}
+              className="focus-ring group inline-flex w-fit items-center gap-4 rounded-full bg-acid px-6 py-4 text-sm font-extrabold text-ink transition hover:bg-paper"
             >
-              Let&apos;s build something solid
-            </h2>
-            <p className="mt-4 text-slate-400">
-              Reach out for roles, collaborations, or a conversation about
-              backend architecture and product engineering.
-            </p>
-          </div>
+              Start a conversation
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-paper">
+                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
+              </span>
+            </a>
+          </motion.div>
+        </motion.div>
 
-          <ul className="mx-auto mt-10 flex max-w-lg flex-col gap-4 sm:mx-0 sm:max-w-none sm:flex-row sm:flex-wrap sm:justify-center">
-            <li className="flex-1 sm:min-w-[240px] sm:flex-none">
-              <a
-                href={`mailto:${person.email}`}
-                className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-left transition hover:border-emerald-500/30 hover:bg-emerald-500/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
-              >
-                <svg
-                  className={iconClass}
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  aria-hidden
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
-                  />
-                </svg>
-                <div>
-                  <p className="text-xs uppercase tracking-wide text-slate-500">
-                    Email
-                  </p>
-                  <p className="font-medium text-white">{person.email}</p>
-                </div>
-              </a>
-            </li>
-            <li className="flex-1 sm:min-w-[240px] sm:flex-none">
-              <a
-                href={`tel:${person.phone.replace(/\s/g, '')}`}
-                className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-5 py-4 text-left transition hover:border-emerald-500/30 hover:bg-emerald-500/5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
-              >
-                <svg
-                  className={iconClass}
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  aria-hidden
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={1.5}
-                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                  />
-                </svg>
-                <div>
-                  <p className="text-xs uppercase tracking-wide text-slate-500">
-                    Phone
-                  </p>
-                  <p className="font-medium text-white">{person.phone}</p>
-                </div>
-              </a>
-            </li>
-          </ul>
-
-          <div className="mt-8 flex justify-center gap-4">
+        <div className="mt-24 grid gap-8 border-t border-white/10 pt-6 text-xs text-white/38 sm:grid-cols-3 sm:items-center">
+          <p>
+            © {new Date().getFullYear()} Eslam Ahmed
+          </p>
+          <p className="sm:text-center">
+            Full-stack software engineer · Egypt
+          </p>
+          <div className="flex gap-2 sm:justify-end">
             <a
               href={person.github}
               target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2 text-sm text-slate-300 transition hover:border-white/20 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+              rel="noreferrer"
+              className="focus-ring grid h-9 w-9 place-items-center rounded-full border border-white/10 transition hover:border-white/30 hover:text-paper"
+              aria-label="GitHub"
             >
-              GitHub
+              <Github className="h-4 w-4" />
             </a>
             <a
               href={person.linkedin}
               target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2 text-sm text-slate-300 transition hover:border-white/20 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-400"
+              rel="noreferrer"
+              className="focus-ring grid h-9 w-9 place-items-center rounded-full border border-white/10 transition hover:border-white/30 hover:text-paper"
+              aria-label="LinkedIn"
             >
-              LinkedIn
+              <Linkedin className="h-4 w-4" />
             </a>
           </div>
-        </motion.div>
-
-        <p className="mt-10 text-center text-sm text-slate-600">
-          © {new Date().getFullYear()} {person.name}. Built with React,
-          TypeScript, Vite & Tailwind CSS.
-        </p>
+        </div>
       </div>
-    </section>
+    </footer>
   )
 }

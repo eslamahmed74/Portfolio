@@ -1,71 +1,116 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { skillGroups } from '../data/content'
-import { fadeUp, staggerContainer } from './motion'
+import { Brackets, Cloud, Database, Stack } from './Icons'
+import { reveal } from './motion'
+
+const skillIcons = [Brackets, Stack, Database, Cloud]
+
+const marqueeItems = [
+  'TypeScript',
+  'NestJS',
+  'React',
+  '.NET',
+  'AWS',
+  'PostgreSQL',
+  'System Design',
+  'Docker',
+]
 
 export function Skills() {
   const reduce = useReducedMotion()
-  const noop = reduce
-    ? { hidden: { opacity: 1, y: 0 }, visible: { opacity: 1, y: 0 } }
-    : fadeUp
 
   return (
     <section
       id="skills"
-      className="scroll-mt-28 px-4 py-20 sm:px-6 sm:py-28"
+      className="scroll-mt-24 overflow-hidden border-y border-white/8 bg-[#0d0f13] py-24 sm:py-32"
       aria-labelledby="skills-heading"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="shell">
         <motion.div
-          initial="hidden"
+          className="flex flex-col justify-between gap-8 sm:flex-row sm:items-end"
+          initial={reduce ? undefined : 'hidden'}
           whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          variants={noop}
-          custom={0}
+          viewport={{ once: true, margin: '-80px' }}
         >
-          <p className="text-sm font-medium uppercase tracking-widest text-emerald-400/90">
-            Skills
-          </p>
-          <h2
-            id="skills-heading"
-            className="font-display mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl"
+          <motion.div variants={reveal}>
+            <p className="section-kicker">Technical stack</p>
+            <h2
+              id="skills-heading"
+              className="mt-5 font-display text-5xl font-medium leading-[0.94] tracking-[-0.065em] sm:text-7xl"
+            >
+              Tools are choices.
+              <br />
+              Outcomes are the point.
+            </h2>
+          </motion.div>
+          <motion.p
+            className="max-w-sm text-sm leading-7 text-white/42"
+            variants={reveal}
+            custom={0.1}
           >
-            Technical toolkit
-          </h2>
-          <p className="mt-4 max-w-xl text-slate-400">
-            Languages, frameworks, data stores, and the practices I rely on
-            day to day.
-          </p>
+            A flexible toolkit for taking products from early architecture to
+            production operation.
+          </motion.p>
         </motion.div>
 
         <motion.ul
-          className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          initial="hidden"
+          className="mt-16 grid gap-px overflow-hidden rounded-[1.6rem] border border-white/10 bg-white/10 sm:grid-cols-2"
+          initial={reduce ? undefined : 'hidden'}
           whileInView="visible"
-          viewport={{ once: true, margin: '-40px' }}
-          variants={reduce ? { hidden: {}, visible: {} } : staggerContainer}
+          viewport={{ once: true, margin: '-50px' }}
         >
-          {skillGroups.map((group, i) => (
-            <motion.li
-              key={group.title}
-              variants={noop}
-              custom={i + 1}
-              className="rounded-2xl border border-white/10 bg-[var(--color-surface-800)]/50 p-6 backdrop-blur-sm"
-            >
-              <h3 className="text-sm font-semibold uppercase tracking-wide text-slate-400">
-                {group.title}
-              </h3>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <li key={item}>
-                    <span className="inline-flex rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-sm text-slate-200">
+          {skillGroups.map((group, index) => {
+            const Icon = skillIcons[index]
+            return (
+              <motion.li
+                key={group.title}
+                className="group relative bg-[#0d0f13] p-6 transition duration-500 hover:bg-[#13161d] sm:p-8"
+                variants={reveal}
+                custom={index * 0.06}
+              >
+                <div className="flex items-start justify-between">
+                  <span className="grid h-11 w-11 place-items-center rounded-xl border border-white/10 bg-white/[0.03] text-electric transition group-hover:border-electric/35 group-hover:bg-electric group-hover:text-ink">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <span className="font-display text-xs text-white/20">{group.marker}</span>
+                </div>
+                <h3 className="mt-8 font-display text-2xl font-medium tracking-[-0.04em]">
+                  {group.title}
+                </h3>
+                <p className="mt-2 text-xs leading-5 text-white/35">
+                  {group.description}
+                </p>
+                <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
+                  {group.items.map((item) => (
+                    <li
+                      key={item}
+                      className="text-xs font-semibold text-white/58 before:mr-2 before:text-acid before:content-['·']"
+                    >
                       {item}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </motion.li>
-          ))}
+                    </li>
+                  ))}
+                </ul>
+              </motion.li>
+            )
+          })}
         </motion.ul>
+      </div>
+
+      <div
+        className="mt-24 -rotate-2 border-y border-acid/30 bg-acid py-4 text-ink"
+        aria-hidden
+      >
+        <div className={`marquee-track flex ${reduce ? '' : ''}`}>
+          {[...marqueeItems, ...marqueeItems].map((item, index) => (
+            <span
+              key={`${item}-${index}`}
+              className="flex items-center font-display text-xl font-bold tracking-[-0.03em] sm:text-2xl"
+            >
+              {item}
+              <span className="mx-7 text-sm">✦</span>
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   )

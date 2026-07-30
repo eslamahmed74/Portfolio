@@ -1,72 +1,165 @@
 export const person = {
   name: 'Eslam Ahmed',
-  title: 'Software Engineer',
+  shortName: 'EA',
+  title: 'Full-Stack Software Engineer',
+  eyebrow: 'Software engineer · Egypt',
   tagline:
-    'TypeScript-focused full-stack engineer building scalable, cloud-native systems.',
+    'I build digital products that stay fast, reliable, and easy to use — from the interface to the infrastructure.',
   email: 'Islamaboelmaged74@gmail.com',
   phone: '+20 110 371 5580',
-  /** Replace with your real profile URLs */
-  github: 'https://github.com/',
-  linkedin: 'https://linkedin.com/in/',
+  github: 'https://github.com/eslamahmed74',
+  linkedin: 'https://www.linkedin.com/in/eslam-ahmed-a74764207/',
+  cv: '/Eslam%20Ahmed.pdf',
 } as const
 
 export const profile = {
+  intro:
+    'Backend depth. Product thinking. Frontend craft.',
   paragraphs: [
-    'Results-oriented software engineer with expertise in TypeScript-based backends using Node.js, NestJS, and Express.js, complemented by solid frontend experience in React.js and Next.js.',
-    'I design and deliver scalable, cloud-native solutions on AWS, with strong foundations in system design, database modeling (SQL & NoSQL), design patterns, and automated testing. I focus on robust architectures, performance, and maintainable code aligned with business goals.',
+    'I am a results-oriented software engineer specialising in TypeScript systems with Node.js, NestJS, and Express, backed by strong React and Next.js delivery.',
+    'My work spans cloud-native platforms, enterprise integrations, multi-tenant products, and high-concurrency services. I care about the whole system: clean interfaces, thoughtful data models, resilient architecture, and code that teams can keep building on.',
   ],
 } as const
 
+export const metrics = [
+  {
+    value: '100K+',
+    label: 'branches supported',
+    note: 'High-concurrency architecture',
+  },
+  {
+    value: '03',
+    label: 'live web products',
+    note: 'From concept to production',
+  },
+  {
+    value: 'Full-stack',
+    label: 'end-to-end delivery',
+    note: 'Interface, API, cloud',
+  },
+] as const
+
+export type Project = {
+  number: string
+  name: string
+  category: string
+  description: string
+  url: string
+  displayUrl: string
+  image?: string
+  visual: 'dawaback' | 'image'
+  tags: string[]
+  accent: string
+}
+
+export const projects: Project[] = [
+  {
+    number: '01',
+    name: 'Dawaback',
+    category: 'Healthcare marketplace',
+    description:
+      'A digital platform built to help pharmacies sell and exchange medicine inventory through one focused marketplace.',
+    url: 'https://dawaback.com/',
+    displayUrl: 'dawaback.com',
+    visual: 'dawaback',
+    tags: ['Marketplace', 'Healthcare', 'Web platform'],
+    accent: '#c9ff5c',
+  },
+  {
+    number: '02',
+    name: 'Khatm',
+    category: 'Verified business directory',
+    description:
+      'A Saudi platform that verifies and showcases establishments genuinely managed by Saudi nationals.',
+    url: 'https://www.khatm.sa/',
+    displayUrl: 'khatm.sa',
+    image: '/projects/khatm.png',
+    visual: 'image',
+    tags: ['Full-stack', 'RTL experience', 'Business platform'],
+    accent: '#49ddd4',
+  },
+  {
+    number: '03',
+    name: 'Art Packaging',
+    category: 'Industrial digital presence',
+    description:
+      'A bilingual product-led website for a leading Saudi manufacturer of luxury cardboard and PET packaging.',
+    url: 'https://artpackaging.com.sa/en',
+    displayUrl: 'artpackaging.com.sa',
+    image: '/projects/artpackaging.png',
+    visual: 'image',
+    tags: ['Corporate website', 'Bilingual', 'Product catalogue'],
+    accent: '#d5af4a',
+  },
+]
+
 export const education = {
   degree: 'B.S. Computer Science',
-  school: 'Banha University, Faculty of Computer and Artificial Intelligence',
-  gpa: '3.26 — Very Good',
+  school: 'Banha University',
+  faculty: 'Faculty of Computer and Artificial Intelligence',
+  gpa: '3.26 · Very Good',
   period: '2019 — 2023',
 } as const
 
 export const skillGroups = [
   {
-    title: 'Languages',
-    items: ['TypeScript', 'JavaScript', 'Java'],
+    title: 'Core engineering',
+    description: 'The tools I reach for to shape reliable products.',
+    items: ['TypeScript', 'JavaScript', 'C#', 'Java', 'Node.js', 'NestJS'],
+    marker: '01',
   },
   {
-    title: 'Frameworks & libraries',
+    title: 'Product interfaces',
+    description: 'Fast, accessible, and search-friendly user experiences.',
+    items: ['React', 'React Native', 'Next.js', '.NET', 'Spring Boot', 'Tailwind CSS'],
+    marker: '02',
+  },
+  {
+    title: 'Data & infrastructure',
+    description: 'From data modelling through repeatable cloud delivery.',
     items: [
-      'Node.js',
-      'NestJS',
-      'Next.js',
-      'React',
-      'Spring Boot',
-      'Tailwind CSS',
+      'PostgreSQL',
+      'MongoDB',
+      'DynamoDB',
+      'SQL Server',
+      'AWS',
+      'Google Cloud',
+      'Docker',
+      'Kubernetes',
+      'GitHub Actions',
     ],
+    marker: '03',
   },
   {
-    title: 'Databases',
-    items: ['MongoDB', 'PostgreSQL', 'DynamoDB', 'SQL Server'],
-  },
-  {
-    title: 'DevOps',
-    items: ['AWS', 'Docker', 'Kubernetes', 'GitHub Actions'],
-  },
-  {
-    title: 'Concepts',
+    title: 'Architecture',
+    description: 'Patterns and principles that keep complexity manageable.',
     items: [
-      'Algorithms & data structures',
-      'OOP',
+      'System Design',
+      'Design Patterns',
       'SOLID',
-      'Design patterns',
-      'System design',
+      'OOP',
+      'Algorithms',
+      'Data Structures',
+      'Automated Testing',
     ],
+    marker: '04',
   },
 ] as const
+
+export type ExperienceProject = {
+  name: string
+  description: string
+  stack?: string
+}
 
 export type ExperienceItem = {
   role: string
   company: string
   location: string
   period: string
+  summary: string
   highlights: string[]
-  projects?: { name: string; description: string }[]
+  projects?: ExperienceProject[]
 }
 
 export const experience: ExperienceItem[] = [
@@ -75,61 +168,56 @@ export const experience: ExperienceItem[] = [
     company: 'Anyware Software',
     location: 'On-site',
     period: 'Jul 2025 — Present',
+    summary:
+      'Building enterprise products and integration infrastructure across hospitality, retail, and multi-tenant SaaS.',
     highlights: [
-      'Build and maintain scalable, SEO-optimized, high-performance applications with Node.js, NestJS, React, React Native, Spring Boot, C# class libraries, DynamoDB, MongoDB, AWS, and Google Cloud.',
-      'Developed middleware services consuming Oracle OHIP for integration with Oracle Simphony in enterprise hospitality.',
-      'Architected high-concurrency systems for real-time data sync and API traffic across 1,000+ distributed branches.',
+      'Develop scalable middleware that connects Oracle OHIP services with Oracle Simphony for enterprise hospitality operations.',
+      'Architect high-concurrency services for real-time synchronisation and API traffic across 100,000+ distributed branches.',
+      'Deliver SEO-focused web apps, mobile experiences, cloud services, and operational tooling across a broad modern stack.',
     ],
     projects: [
       {
         name: "Dunkin' Donuts offline solution",
         description:
-          'Middleware for POS continuity, complex item operations, and stock on hand.',
+          'Resilient middleware for POS continuity, complex item operations, and stock-on-hand management.',
       },
       {
         name: 'Deployment & orchestration server',
         description:
-          'Centralized engine for installs, OTA updates, and one-click rollbacks across integration projects.',
+          'Centralised installs, over-the-air updates, and one-click rollback across integration projects.',
       },
       {
         name: 'Online ordering platform',
         description:
-          'Web and mobile with real-time menu sync and order-to-kitchen workflows.',
+          'Scalable web and mobile ordering with real-time menu sync and order-to-kitchen workflows.',
       },
       {
-        name: 'Enterprise call center',
+        name: 'Tavi multi-tenant platform',
         description:
-          'High-volume customer ops, order entry, and real-time issue resolution for restaurant chains.',
+          'Metadata-driven SaaS spanning CRM, workflow automation, omnichannel engagement, and zero-knowledge password management.',
+        stack:
+          '.NET microservices · React 19 · PostgreSQL · Redis · Kafka · gRPC · Docker',
       },
     ],
   },
   {
     role: 'Freelance Developer',
-    company: 'Bcoit Company',
-    location: 'Remote',
-    period: 'Project-based',
+    company: 'BCOIT',
+    location: 'Project-based',
+    period: 'Freelance',
+    summary:
+      'Creating full-stack products and digital experiences for clients in Saudi Arabia and the wider region.',
     highlights: [
-      'NestJS, React.js, and Next.js for client products and marketing sites.',
-    ],
-    projects: [
-      {
-        name: 'Khatm',
-        description:
-          'Platform showcasing businesses actively managed and operated by Saudi nationals.',
-      },
-      {
-        name: 'Artpackaging',
-        description:
-          'Digital presence for a Saudi industrial manufacturer of luxury cardboard and PET packaging in the Middle East.',
-      },
+      'Develop full-stack client work using NestJS, React, and Next.js.',
+      'Translate business requirements into responsive, production-ready interfaces and dependable backend services.',
     ],
   },
 ]
 
 export const navLinks = [
+  { id: 'work', label: 'Work' },
   { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'education', label: 'Education' },
+  { id: 'skills', label: 'Stack' },
   { id: 'contact', label: 'Contact' },
 ] as const

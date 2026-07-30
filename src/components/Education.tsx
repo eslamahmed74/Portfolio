@@ -1,64 +1,48 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { education } from '../data/content'
-import { fadeUp } from './motion'
+import { reveal } from './motion'
 
 export function Education() {
   const reduce = useReducedMotion()
-  const v = reduce
-    ? { hidden: { opacity: 1, y: 0 }, visible: { opacity: 1, y: 0 } }
-    : fadeUp
 
   return (
     <section
-      id="education"
-      className="scroll-mt-28 border-t border-white/5 px-4 py-20 sm:px-6 sm:py-28"
+      className="py-24 sm:py-32"
       aria-labelledby="education-heading"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="shell">
         <motion.div
-          initial="hidden"
+          className="relative overflow-hidden rounded-[2rem] bg-electric p-7 text-ink sm:p-12 lg:p-16"
+          initial={reduce ? undefined : 'hidden'}
           whileInView="visible"
-          viewport={{ once: true, margin: '-60px' }}
-          variants={v}
-          custom={0}
+          viewport={{ once: true, margin: '-80px' }}
+          variants={reveal}
         >
-          <p className="text-sm font-medium uppercase tracking-widest text-emerald-400/90">
-            Education
-          </p>
-          <h2
-            id="education-heading"
-            className="font-display mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl"
-          >
-            Academic background
-          </h2>
-        </motion.div>
-
-        <motion.div
-          className="mt-10 rounded-2xl border border-white/10 bg-gradient-to-br from-emerald-500/10 via-[var(--color-surface-900)] to-[var(--color-surface-900)] p-8 sm:p-10"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: '-40px' }}
-          variants={v}
-          custom={1}
-        >
-          <h3 className="text-xl font-semibold text-white">
-            {education.degree}
-          </h3>
-          <p className="mt-2 text-emerald-300/90">{education.school}</p>
-          <dl className="mt-6 flex flex-wrap gap-6 text-sm">
+          <div
+            className="pointer-events-none absolute -bottom-52 -right-36 h-[32rem] w-[32rem] rounded-full border-[85px] border-white/15"
+            aria-hidden
+          />
+          <div className="relative z-10 grid gap-12 lg:grid-cols-[.65fr_1.35fr] lg:items-end">
             <div>
-              <dt className="text-slate-500">Period</dt>
-              <dd className="mt-1 font-medium text-slate-200">
-                {education.period}
-              </dd>
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-ink/55">
+                Education · {education.period}
+              </p>
+              <p className="mt-4 text-sm font-bold">{education.gpa}</p>
             </div>
             <div>
-              <dt className="text-slate-500">GPA</dt>
-              <dd className="mt-1 font-medium text-slate-200">
-                {education.gpa}
-              </dd>
+              <h2
+                id="education-heading"
+                className="font-display text-5xl font-medium leading-[0.92] tracking-[-0.065em] sm:text-7xl"
+              >
+                {education.degree}
+              </h2>
+              <p className="mt-6 max-w-xl text-sm leading-7 text-ink/65 sm:text-base">
+                {education.faculty}
+                <br />
+                <span className="font-bold text-ink">{education.school}</span>
+              </p>
             </div>
-          </dl>
+          </div>
         </motion.div>
       </div>
     </section>
