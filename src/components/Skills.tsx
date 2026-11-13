@@ -14,6 +14,9 @@ const marqueeItems = [
   'PostgreSQL',
   'System Design',
   'Docker',
+  'Next.js',
+  'Kubernetes',
+  'Kafka',
 ]
 
 export function Skills() {
@@ -22,7 +25,7 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="scroll-mt-24 overflow-hidden border-y border-white/8 bg-[#0d0f13] py-24 sm:py-32"
+      className="overflow-hidden border-y border-white/8 bg-[#0d0f13] py-24 sm:py-32"
       aria-labelledby="skills-heading"
     >
       <div className="shell">

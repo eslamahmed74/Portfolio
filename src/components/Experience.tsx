@@ -1,6 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import type { ExperienceItem } from '../data/content'
 import { experience } from '../data/content'
+import { ArrowUpRight } from './Icons'
 import { reveal } from './motion'
 
 function Role({ job, index }: { job: ExperienceItem; index: number }) {
@@ -51,7 +52,19 @@ function Role({ job, index }: { job: ExperienceItem; index: number }) {
               >
                 <div className="flex items-start justify-between gap-3">
                   <h4 className="max-w-[16rem] text-sm font-bold leading-5 text-paper">
-                    {project.name}
+                    {project.url ? (
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="focus-ring inline-flex items-center gap-1.5 transition hover:text-acid"
+                      >
+                        {project.name}
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
+                      </a>
+                    ) : (
+                      project.name
+                    )}
                   </h4>
                   <span className="font-display text-[10px] text-white/20">
                     0{projectIndex + 1}
@@ -80,7 +93,7 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="scroll-mt-24 py-24 sm:py-32"
+      className="py-24 sm:py-32"
       aria-labelledby="experience-heading"
     >
       <div className="shell">

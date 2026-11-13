@@ -11,7 +11,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-24 overflow-hidden bg-paper py-24 text-ink sm:py-32"
+      className="relative overflow-hidden bg-paper py-24 text-ink sm:py-32"
       aria-labelledby="about-heading"
     >
       <div

@@ -94,3 +94,12 @@ export function Cloud(props: IconProps) {
     </svg>
   )
 }
+
+export function Whatsapp(props: IconProps) {
+  return (
+    <svg {...defaults} {...props}>
+      <path d="M3.5 20.5 4.7 16.4A8.5 8.5 0 1 1 8 19.4l-4.5 1.1Z" />
+      <path d="M9 8.6c0-.4.3-.8.7-.8h.6c.3 0 .5.2.6.4l.6 1.5c.1.3 0 .6-.2.8l-.5.5a5 5 0 0 0 2.3 2.3l.5-.5c.2-.2.5-.3.8-.2l1.5.6c.2.1.4.3.4.6v.6c0 .4-.4.7-.8.7A6.9 6.9 0 0 1 9 8.6Z" />
+    </svg>
+  )
+}

@@ -9,6 +9,7 @@ import type { MouseEvent } from 'react'
 import { person } from '../data/content'
 import { ArrowDown, ArrowUpRight, Download } from './Icons'
 import { easeOut } from './motion'
+import { openMail } from './mail'
 
 function SystemVisual() {
   const reduce = useReducedMotion()
@@ -273,6 +274,7 @@ export function Hero() {
 
       <a
         href={`mailto:${person.email}`}
+        onClick={openMail}
         className="focus-ring absolute bottom-7 left-6 hidden items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-white/35 transition hover:text-acid md:flex lg:left-10"
       >
         Let&apos;s work together

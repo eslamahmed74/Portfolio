@@ -25,6 +25,8 @@
 
   html {
     scroll-behavior: smooth;
+    /* Height of the compact (scrolled) navbar, so anchored sections start right below it. */
+    scroll-padding-top: 4rem;
     background: var(--color-ink);
   }
 

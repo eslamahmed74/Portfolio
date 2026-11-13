@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
+import portrait from '../assets/portrait.jpg'
 import { navLinks, person } from '../data/content'
 import { ArrowUpRight } from './Icons'
+import { openMail } from './mail'
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -56,9 +58,13 @@ export function Navbar() {
             className="focus-ring group flex items-center gap-3 rounded-full"
             aria-label="Eslam Ahmed — back to top"
           >
-            <span className="grid h-10 w-10 place-items-center rounded-full border border-white/15 bg-white/[0.04] font-display text-xs font-bold tracking-[0.08em] transition-colors group-hover:border-acid/50 group-hover:bg-acid group-hover:text-ink">
-              {person.shortName}
-            </span>
+            <img
+              src={portrait}
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10 rounded-full border border-white/15 object-cover transition-colors group-hover:border-acid"
+            />
             <span className="hidden text-sm font-semibold tracking-tight text-paper sm:block">
               Eslam Ahmed
             </span>
@@ -90,6 +96,7 @@ export function Navbar() {
           <div className="flex items-center gap-2">
             <a
               href={`mailto:${person.email}`}
+              onClick={openMail}
               className="focus-ring group hidden items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-xs font-bold transition hover:border-acid/40 hover:bg-acid hover:text-ink sm:inline-flex"
             >
               Start a conversation
@@ -151,7 +158,10 @@ export function Navbar() {
             <a
               href={`mailto:${person.email}`}
               className="flex items-center justify-between rounded-2xl bg-acid px-5 py-4 font-bold text-ink"
-              onClick={() => setOpen(false)}
+              onClick={(event) => {
+                openMail(event)
+                setOpen(false)
+              }}
             >
               {person.email}
               <ArrowUpRight className="h-5 w-5" />

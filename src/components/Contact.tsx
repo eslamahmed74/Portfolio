@@ -1,7 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { person } from '../data/content'
-import { ArrowUpRight, Github, Linkedin, Mail } from './Icons'
+import { ArrowUpRight, Github, Linkedin, Mail, Whatsapp } from './Icons'
 import { reveal } from './motion'
+import { openMail } from './mail'
 
 export function Contact() {
   const reduce = useReducedMotion()
@@ -9,7 +10,7 @@ export function Contact() {
   return (
     <footer
       id="contact"
-      className="grain relative scroll-mt-24 overflow-hidden border-t border-white/8 pb-7 pt-24 sm:pt-32"
+      className="grain relative overflow-hidden border-t border-white/8 pb-7 pt-24 sm:pt-32"
       aria-labelledby="contact-heading"
     >
       <div
@@ -45,6 +46,7 @@ export function Contact() {
               <div className="mt-2 flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-5">
                 <a
                   href={`mailto:${person.email}`}
+                  onClick={openMail}
                   className="focus-ring inline-flex items-center gap-2 text-base font-bold transition hover:text-acid sm:text-lg"
                 >
                   <Mail className="h-5 w-5" />
@@ -59,15 +61,27 @@ export function Contact() {
                 </a>
               </div>
             </div>
-            <a
-              href={`mailto:${person.email}`}
-              className="focus-ring group inline-flex w-fit items-center gap-4 rounded-full bg-acid px-6 py-4 text-sm font-extrabold text-ink transition hover:bg-paper"
-            >
-              Start a conversation
-              <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-paper">
-                <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
-              </span>
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href={person.whatsapp}
+                target="_blank"
+                rel="noreferrer"
+                className="focus-ring group inline-flex w-fit items-center gap-3 rounded-full border border-white/15 px-5 py-4 text-sm font-bold text-paper transition hover:border-[#25d366]/60 hover:bg-[#25d366] hover:text-ink"
+              >
+                <Whatsapp className="h-5 w-5" />
+                WhatsApp me
+              </a>
+              <a
+                href={`mailto:${person.email}`}
+                onClick={openMail}
+                className="focus-ring group inline-flex w-fit items-center gap-4 rounded-full bg-acid px-6 py-4 text-sm font-extrabold text-ink transition hover:bg-paper"
+              >
+                Start a conversation
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-ink text-paper">
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" />
+                </span>
+              </a>
+            </div>
           </motion.div>
         </motion.div>
 
@@ -96,6 +110,15 @@ export function Contact() {
               aria-label="LinkedIn"
             >
               <Linkedin className="h-4 w-4" />
+            </a>
+            <a
+              href={person.whatsapp}
+              target="_blank"
+              rel="noreferrer"
+              className="focus-ring grid h-9 w-9 place-items-center rounded-full border border-white/10 transition hover:border-white/30 hover:text-paper"
+              aria-label="WhatsApp"
+            >
+              <Whatsapp className="h-4 w-4" />
             </a>
           </div>
         </div>
